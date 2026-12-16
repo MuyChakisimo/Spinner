@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Spinner</title>
+  <meta name="description" content="Chain together custom wheels: spin, throw darts, or play roulette.">
+  <meta name="theme-color" content="#17171f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="src/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="src/icons/icon-192.png">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <button class="icon-btn burger" id="menuBtn" aria-label="Edit wheels" aria-controls="drawer" aria-expanded="false" title="Edit wheels">&#9776;</button>
+
+  <!-- Slide-out editor -->
+  <div class="backdrop hidden" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Edit wheels" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Edit wheels</strong>
+      <button class="icon-btn small" id="closeMenu" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="drawer-body" id="editor"></div>
+  </aside>
+
+  <div class="app">
+    <!-- Left: the wheel -->
+    <main class="center">
+      <h1 class="wheel-title" id="wheelTitle">Spinner</h1>
+      <div class="mode-switch">
+        <button class="icon-btn" id="modePrev" aria-label="Previous spin style">&#8249;</button>
+        <span class="mode-name" id="modeName">Spin the Wheel</span>
+        <button class="icon-btn" id="modeNext" aria-label="Next spin style">&#8250;</button>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Wheel"></canvas>
+      </div>
+      <div class="result-banner" id="banner" aria-live="polite"></div>
+      <div class="controls">
+        <button class="primary-btn" id="primaryBtn">Spin</button>
+        <label class="toggle hidden" id="dartAimWrap" title="Who aims the dart">
+          <span>Aim:</span>
+          <select id="dartAim">
+            <option value="player">You</option>
+            <option value="random">Random</option>
+          </select>
+        </label>
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound">&#128266;</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </main>
+
+    <!-- Right: Results / History -->
+    <aside class="panel panel-results">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="results" role="tab">Results</button>
+        <button class="tab" data-tab="history" role="tab">History</button>
+      </div>
+      <div class="tab-body" id="results"></div>
+      <div class="tab-body hidden" id="history"></div>
+    </aside>
+  </div>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true"></div>
+
+  <!-- Rotate prompt (phones/tablets held upright) -->
+  <div class="rotate-overlay hidden" id="rotateOverlay" role="dialog" aria-label="Rotate your device">
+    <div class="rotate-phone" aria-hidden="true"></div>
+    <p class="rotate-title">Rotate your device</p>
+    <p class="rotate-text">Spinner is made for landscape. Turn your phone sideways.</p>
+    <button class="btn" id="rotateAnyway">Use portrait anyway</button>
+  </div>
+  <input type="file" id="importInput" accept="application/json,.json" hidden>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
