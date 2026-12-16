@@ -1,4 +1,4 @@
-# Spinner
+# Rat Wheel
 
 Custom wheels that chain together. Each result can send you to another wheel ("Advanced Order"), and every finished run is saved to History.
 

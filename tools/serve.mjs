@@ -41,7 +41,7 @@ createServer(async (req, res) => {
     res.end(code === 403 ? 'Forbidden' : 'Not found');
   }
 }).listen(PORT, LAN ? '0.0.0.0' : '127.0.0.1', () => {
-  console.log(`Spinner running at http://localhost:${PORT}  (Ctrl+C to stop)`);
+  console.log(`Rat Wheel running at http://localhost:${PORT}  (Ctrl+C to stop)`);
   if (LAN) {
     const ips = Object.values(networkInterfaces()).flat()
       .filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);

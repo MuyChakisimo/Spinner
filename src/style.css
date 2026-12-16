@@ -228,6 +228,19 @@ label.field > span { display: block; color: var(--muted); font-size: 12px; margi
 
 .drawer { padding-left: var(--safe-left); }
 
+/* Credit, bottom-right; the results panel stops short of it */
+.credit {
+  position: fixed;
+  right: calc(16px + var(--safe-right));
+  bottom: calc(8px + var(--safe-bottom));
+  font-size: 12px;
+  color: var(--muted);
+  opacity: .8;
+  pointer-events: none;
+  z-index: 1;
+}
+.panel-results { margin-bottom: 18px; }
+
 /* Rotate prompt (phones/tablets held upright) */
 .rotate-overlay {
   position: fixed; inset: 0; z-index: 100;
@@ -274,6 +287,8 @@ label.field > span { display: block; color: var(--muted); font-size: 12px; margi
   .tab-body { padding: 10px; }
   .res-table td { padding: 5px 4px; }
   .section { padding: 10px 12px; }
+  .credit { font-size: 10px; right: calc(10px + var(--safe-right)); bottom: calc(3px + var(--safe-bottom)); }
+  .panel-results { margin-bottom: 12px; }
 }
 
 /* Portrait fallback ("Use portrait anyway", or narrow windows): stack and scroll inside */
@@ -285,5 +300,5 @@ label.field > span { display: block; color: var(--muted); font-size: 12px; margi
   }
   .wheel-title { padding: 0 48px; }
   .stage-wrap { height: min(92vw, 520px); flex: none; }
-  .panel-results { max-height: 420px; }
+  .panel-results { max-height: 420px; margin-bottom: 24px; }
 }

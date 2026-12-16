@@ -1,6 +1,6 @@
 {
-  "name": "Spinner",
-  "short_name": "Spinner",
+  "name": "Rat Wheel",
+  "short_name": "Rat Wheel",
   "description": "Chain together custom wheels: spin, throw darts, or play roulette.",
   "id": "./",
   "start_url": "./",

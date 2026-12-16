@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Spinner</title>
+  <title>Rat Wheel</title>
   <meta name="description" content="Chain together custom wheels: spin, throw darts, or play roulette.">
   <meta name="theme-color" content="#17171f">
   <link rel="manifest" href="manifest.webmanifest">
@@ -30,7 +30,7 @@
   <div class="app">
     <!-- Left: the wheel -->
     <main class="center">
-      <h1 class="wheel-title" id="wheelTitle">Spinner</h1>
+      <h1 class="wheel-title" id="wheelTitle">Rat Wheel</h1>
       <div class="mode-switch">
         <button class="icon-btn" id="modePrev" aria-label="Previous spin style">&#8249;</button>
         <span class="mode-name" id="modeName">Spin the Wheel</span>
@@ -65,13 +65,15 @@
     </aside>
   </div>
 
+  <footer class="credit">Made by MuyChakisimo</footer>
+
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true"></div>
 
   <!-- Rotate prompt (phones/tablets held upright) -->
   <div class="rotate-overlay hidden" id="rotateOverlay" role="dialog" aria-label="Rotate your device">
     <div class="rotate-phone" aria-hidden="true"></div>
     <p class="rotate-title">Rotate your device</p>
-    <p class="rotate-text">Spinner is made for landscape. Turn your phone sideways.</p>
+    <p class="rotate-text">Rat Wheel is made for landscape. Turn your phone sideways.</p>
     <button class="btn" id="rotateAnyway">Use portrait anyway</button>
   </div>
   <input type="file" id="importInput" accept="application/json,.json" hidden>

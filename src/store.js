@@ -3,7 +3,7 @@
 
 import { createWheel, createOption, createRange, END } from './model.js';
 
-const KEY = 'spinner.state.v1';
+const KEY = 'spinner.state.v1'; // internal name kept so existing saves still load
 export const SCHEMA = 1;
 
 export function sampleState() {
@@ -86,14 +86,14 @@ export function exportFile(state) {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `spinner-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `rat-wheel-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 export async function importFile(file) {
   const s = JSON.parse(await file.text());
-  if (!isValid(s)) throw new Error('This file is not a Spinner save.');
+  if (!isValid(s)) throw new Error('This file is not a Rat Wheel save.');
   return normalize(s);
 }
 
