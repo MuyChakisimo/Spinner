@@ -70,6 +70,7 @@ app.clearHistory = () => {
 };
 
 app.exportData = () => store.exportFile(app.state);
+app.exportHistory = () => store.exportHistory(app.state.history);
 
 app.importData = () => $('importInput').click();
 $('importInput').addEventListener('change', async (e) => {

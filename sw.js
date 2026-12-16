@@ -1,7 +1,7 @@
 // Offline support. Network first (so updates show up right away), cached copy when offline.
 // Bump VERSION when files are renamed or removed.
 
-const VERSION = 'ratwheel-v3';
+const VERSION = 'ratwheel-v4';
 const SHELL = [
   './',
   'index.html',

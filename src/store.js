@@ -82,13 +82,76 @@ export function save(state) {
   }
 }
 
-export function exportFile(state) {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+/**
+ * Save a file. On phones/tablets, use the share sheet when available (installed
+ * PWAs, especially on iPhone, often ignore normal downloads); otherwise download.
+ */
+export async function saveFile(blob, filename) {
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  if (touch && navigator.canShare) {
+    const file = new File([blob], filename, { type: blob.type });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: filename });
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return; // user closed the share sheet
+        // anything else: fall through to a normal download
+      }
+    }
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `rat-wheel-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = filename;
+  document.body.append(a);
   a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/** Full backup: wheels, settings and history. */
+export function exportFile(state) {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  return saveFile(blob, `rat-wheel-${today()}.json`);
+}
+
+const MODE_NAMES = { spin: 'Spin', dart: 'Dart', roulette: 'Roulette' };
+
+/** History as a spreadsheet (CSV): one row per spin, opens in Excel / Google Sheets. */
+export function historyToCSV(history) {
+  const cell = (v) => {
+    const s = String(v ?? '');
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const rows = [['Run', 'Date', 'Time', 'Step', 'Wheel', 'Result', 'Spin style', 'Run status']];
+  // Oldest run first, so run numbers count up like a log
+  [...history].reverse().forEach((run, i) => {
+    run.steps.forEach((st, j) => {
+      const d = new Date(st.at);
+      rows.push([
+        i + 1,
+        d.toLocaleDateString(),
+        d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+        j + 1,
+        st.wheelTitle,
+        st.result,
+        MODE_NAMES[st.mode] || st.mode || '',
+        run.incomplete ? 'Stopped early' : 'Complete',
+      ]);
+    });
+  });
+  return rows.map((r) => r.map(cell).join(',')).join('\r\n');
+}
+
+export function exportHistory(history) {
+  // The BOM makes Excel read accents/emoji correctly
+  const blob = new Blob(['﻿' + historyToCSV(history)], { type: 'text/csv;charset=utf-8' });
+  return saveFile(blob, `rat-wheel-history-${today()}.csv`);
 }
 
 export async function importFile(file) {

@@ -299,13 +299,13 @@ export function createEditor(root, app) {
   // ---------- Save data ----------
   function dataSection() {
     return h('div', { class: 'section' },
-      h('h2', null, 'Save file'),
+      h('h2', null, 'Backup'),
       h('div', { class: 'btn-row' },
         h('button', { class: 'btn', onClick: app.exportData }, 'Export'),
         h('button', { class: 'btn', onClick: app.importData }, 'Import'),
         h('button', { class: 'btn danger', onClick: app.resetAll }, 'Start over'),
       ),
-      h('p', { class: 'muted small', style: { margin: '8px 0 0' } }, 'Changes save automatically in this browser. Export to move them to another computer.'),
+      h('p', { class: 'muted small', style: { margin: '8px 0 0' } }, 'Changes save automatically on this device. Export makes a backup file (wheels + history) you can Import on another device. For a spreadsheet of results, use Export in the History tab.'),
     );
   }
 
